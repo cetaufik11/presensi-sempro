@@ -103,7 +103,7 @@
       nim: document.getElementById("f-nim").value.trim(),
       instansi: document.getElementById("f-instansi").value.trim(),
       status: form.querySelector('input[name="status"]:checked')?.value || "Mahasiswa / Audiens",
-      mode: form.querySelector('input[name="mode"]:checked')?.value || "Hadir di Ruang Seminar",
+      mode: form.querySelector('input[name="mode"]:checked')?.value || "Hadir di Zoom",
       catatan: document.getElementById("f-catatan").value.trim(),
     };
 

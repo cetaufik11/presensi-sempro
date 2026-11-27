@@ -326,6 +326,10 @@ textarea { resize: vertical; min-height: 88px; }
   gap: 10px;
 }
 
+.mode-grid.single-mode {
+  grid-template-columns: 1fr;
+}
+
 .mode-card {
   position: relative;
   cursor: pointer;

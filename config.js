@@ -16,7 +16,7 @@ window.SEMPRO_CONFIG = {
     prodi: "Program Studi Pendidikan Sejarah",
     faculty: "Fakultas Ilmu Sosial dan Ilmu Politik — Universitas Negeri Yogyakarta",
     dateText: "Jadwal Seminar Proposal • 2026",
-    locationText: "Ruang Seminar Departemen Pendidikan Sejarah UNY",
+    locationText: "Daring via Zoom Meeting — Pendidikan Sejarah UNY",
   },
 
   GOOGLE_FORM: {
