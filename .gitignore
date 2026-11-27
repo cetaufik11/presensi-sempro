@@ -1,0 +1,4 @@
+*.py
+*.gs
+*.png
+__pycache__/
