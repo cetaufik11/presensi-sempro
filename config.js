@@ -1,22 +1,18 @@
 /**
  * KONFIGURASI PRESENSI SEMINAR PROPOSAL
- * ------------------------------------------------------------
- * 1. Ubah info jadwal/ruang sempro di bagian EVENT_INFO.
- * 2. Sambungkan ke Google Form kamu dengan mengisi GOOGLE_FORM:
- *    - Jalankan `setup_google_form.gs` di https://script.new (otomatis buat Form + Sheet + cetak config ini!), ATAU
- *    - Paste Pre-filled Link dari Google Form lewat `python extract_from_prefilled_url.py "<link>"`.
+ * Ubah jadwal atau detail acara pada EVENT_INFO, lalu push ke GitHub Pages.
  */
 window.SEMPRO_CONFIG = {
   EVENT_INFO: {
-    badge: "SEMINAR PROPOSAL SKRIPSI • FISIP UNY",
+    registerCode: "REGISTER HADIR · FISIP UNY · 2026",
     title: "Realitas Kesadaran Sejarah Lokal Kebumen di Kalangan Generasi Z",
     subtitle: "Studi Kasus Siswa SMA Negeri 1 Kebumen",
     presenter: "C. Taufik Kurrohman",
     nim: "23040330079",
     prodi: "Program Studi Pendidikan Sejarah",
-    faculty: "Fakultas Ilmu Sosial dan Ilmu Politik — Universitas Negeri Yogyakarta",
-    dateText: "Jadwal Seminar Proposal • 2026",
-    locationText: "Daring via Zoom Meeting — Pendidikan Sejarah UNY",
+    faculty: "Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Negeri Yogyakarta",
+    dateText: "Jadwal Seminar Proposal, 2026",
+    locationText: "Daring melalui Zoom Meeting (Pendidikan Sejarah UNY)",
   },
 
   GOOGLE_FORM: {
