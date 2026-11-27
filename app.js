@@ -18,7 +18,7 @@
   setText("ev-date", ev.dateText);
   setText("ev-location", ev.locationText);
 
-  // Static page-open timestamp (avoids continuous >5s ticking motion per R-39)
+  // Static page-open timestamp (avoids perpetual >5s motion per R-39)
   const openedEl = document.getElementById("opened-at");
   if (openedEl) {
     const now = new Date();
@@ -75,27 +75,42 @@
   const zoomCheckbox = document.getElementById("f-mode-zoom");
   const zoomLabel = zoomCheckbox?.closest(".zoom-confirm");
   const zoomHint = document.getElementById("zoom-state-hint");
+  const zoomTag = document.getElementById("zoom-status-tag");
+  const progressCounter = document.getElementById("progress-counter");
+  const progressFill = document.getElementById("progress-bar-fill");
   let lastReceipt = null;
   let lastPayload = null;
+
+  function updateProgress() {
+    let done = 0;
+    if ((document.getElementById("f-nama")?.value || "").trim()) done++;
+    if ((document.getElementById("f-nim")?.value || "").trim()) done++;
+    if ((document.getElementById("f-instansi")?.value || "").trim()) done++;
+    if (form?.querySelector('input[name="status"]:checked')) done++;
+    if (zoomCheckbox?.checked) done++;
+
+    if (progressCounter) progressCounter.textContent = `${done}/5 terisi`;
+    if (progressFill) progressFill.style.width = `${(done / 5) * 100}%`;
+  }
 
   function syncZoomHint() {
     if (!zoomCheckbox || !zoomHint) return;
     if (zoomCheckbox.checked) {
       zoomHint.textContent = "Terkonfirmasi: Anda hadir secara daring melalui Zoom Meeting.";
+      if (zoomTag) zoomTag.textContent = "Terkonfirmasi";
       zoomLabel?.classList.remove("is-invalid");
-      setText("err-mode", "");
       const errMode = document.getElementById("err-mode");
       if (errMode) errMode.textContent = "";
       zoomCheckbox.removeAttribute("aria-invalid");
     } else {
-      zoomHint.textContent = "Klik untuk mengonfirmasi kehadiran Anda pada ruang Zoom seminar proposal.";
+      zoomHint.textContent = "Klik kotak ini untuk mengonfirmasi kehadiran Anda pada ruang Zoom seminar proposal.";
+      if (zoomTag) zoomTag.textContent = "Wajib diklik";
     }
+    updateProgress();
   }
 
   zoomCheckbox?.addEventListener("change", syncZoomHint);
-  syncZoomHint();
 
-  // Clear field errors on input
   ["f-nama", "f-nim", "f-instansi"].forEach((id) => {
     const el = document.getElementById(id);
     const errId = id.replace("f-", "err-");
@@ -105,6 +120,7 @@
         const errEl = document.getElementById(errId);
         if (errEl) errEl.textContent = "";
       }
+      updateProgress();
     });
   });
 
@@ -112,8 +128,11 @@
     radio.addEventListener("change", () => {
       const errEl = document.getElementById("err-status");
       if (errEl) errEl.textContent = "";
+      updateProgress();
     });
   });
+
+  syncZoomHint();
 
   function validateTextField(inputId, errId, msg) {
     const el = document.getElementById(inputId);
@@ -228,7 +247,6 @@
       formSection.hidden = true;
       receiptSection.hidden = false;
       window.scrollTo({ top: 0, behavior: "auto" });
-      document.getElementById("receipt-heading")?.focus?.();
     } catch (err) {
       if (errorText) {
         errorText.textContent =
@@ -279,34 +297,47 @@
     document.getElementById("f-nama")?.focus();
   });
 
+  // Export Digital Receipt PNG with Official UNY Emblem
   document.getElementById("download-pass-btn")?.addEventListener("click", () => {
     if (!lastReceipt) return;
     const c = document.createElement("canvas");
     c.width = 960;
-    c.height = 600;
+    c.height = 610;
     const ctx = c.getContext("2d");
 
-    ctx.fillStyle = "#f5f0e4";
+    ctx.fillStyle = "#efe9dc";
     ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = "#142e27";
-    ctx.fillRect(0, 0, c.width, 162);
-    ctx.fillStyle = "#875810";
-    ctx.fillRect(0, 162, c.width, 8);
-    ctx.strokeStyle = "#d8ccb6";
+    ctx.fillStyle = "#142340";
+    ctx.fillRect(0, 0, c.width, 168);
+    ctx.fillStyle = "#f0c96b";
+    ctx.fillRect(0, 168, c.width, 6);
+    ctx.fillStyle = "#fffdf8";
+    ctx.fillRect(28, 196, c.width - 56, c.height - 224);
+    ctx.strokeStyle = "#d5cbb8";
     ctx.lineWidth = 2;
     ctx.strokeRect(28, 196, c.width - 56, c.height - 224);
 
-    ctx.fillStyle = "#f3dfae";
-    ctx.font = "bold 19px 'Segoe UI', sans-serif";
-    ctx.fillText("BUKTI KEHADIRAN SEMINAR PROPOSAL · PENDIDIKAN SEJARAH UNY", 48, 54);
+    // Draw official UNY emblem if already loaded on page (same origin -> zero canvas taint)
+    const emblemImg = document.querySelector(".uny-emblem");
+    let textX = 48;
+    if (emblemImg && emblemImg.complete && emblemImg.naturalWidth > 0) {
+      try {
+        ctx.drawImage(emblemImg, 44, 34, 96, 98);
+        textX = 160;
+      } catch (_) {}
+    }
+
+    ctx.fillStyle = "#f0c96b";
+    ctx.font = "bold 18px 'Segoe UI', sans-serif";
+    ctx.fillText("UNIVERSITAS NEGERI YOGYAKARTA · PENDIDIKAN SEJARAH FISIP", textX, 58);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 31px Georgia, serif";
-    ctx.fillText("Realitas Kesadaran Sejarah Lokal Kebumen (Gen Z)", 48, 104);
+    ctx.font = "bold 29px Georgia, serif";
+    ctx.fillText("Realitas Kesadaran Sejarah Lokal Kebumen (Gen Z)", textX, 102);
 
-    ctx.fillStyle = "#d8e6e0";
+    ctx.fillStyle = "#ced8ec";
     ctx.font = "600 18px 'Segoe UI', sans-serif";
-    ctx.fillText(`Penyaji: ${ev.presenter || "C. Taufik Kurrohman"} (NIM ${ev.nim || "23040330079"})`, 48, 140);
+    ctx.fillText(`Penyaji: ${ev.presenter || "C. Taufik Kurrohman"} (NIM ${ev.nim || "23040330079"})`, textX, 138);
 
     const rows = [
       ["Kode Presensi", lastReceipt.code],
@@ -317,14 +348,14 @@
       ["Instansi / Prodi", lastReceipt.instansi],
       ["Waktu Tercatat", lastReceipt.timeStr],
     ];
-    let y = 242;
+    let y = 248;
     rows.forEach(([k, v]) => {
-      ctx.fillStyle = "#425650";
+      ctx.fillStyle = "#424f68";
       ctx.font = "600 19px 'Segoe UI', sans-serif";
-      ctx.fillText(k, 56, y);
-      ctx.fillStyle = "#142622";
+      ctx.fillText(k, 58, y);
+      ctx.fillStyle = "#141e33";
       ctx.font = "bold 20px 'Segoe UI', sans-serif";
-      ctx.fillText(String(v).slice(0, 48), 270, y);
+      ctx.fillText(String(v).slice(0, 48), 275, y);
       y += 46;
     });
 

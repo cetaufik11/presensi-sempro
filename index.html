@@ -10,206 +10,328 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="top-utility">
-    <div class="utility-inner">
-      <p class="folio-line" id="ev-register">REGISTER HADIR · FISIP UNY · 2026</p>
-      <div class="utility-actions">
+  <!-- Official UNY Institutional Masthead Landmark -->
+  <header class="institutional-masthead">
+    <div class="masthead-inner">
+      <div class="institution-lockup">
+        <img
+          src="assets/logo-uny.png"
+          alt="Lambang Universitas Negeri Yogyakarta"
+          width="56"
+          height="57"
+          fetchpriority="high"
+          class="uny-emblem"
+        />
+        <div class="institution-text">
+          <p class="inst-univ">Universitas Negeri Yogyakarta</p>
+          <p class="inst-dept">Fakultas Ilmu Sosial dan Ilmu Politik · Departemen Pendidikan Sejarah</p>
+        </div>
+      </div>
+
+      <div class="masthead-controls">
         <span class="opened-at" id="opened-at">Dibuka --:-- WIB</span>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
           Mode Gelap
         </button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="broadsheet-grid">
-    <!-- Left Column: Academic Dossier Header Landmark -->
-    <header class="dossier-column">
-      <p class="doc-category">Lembar Seminar Proposal Skripsi</p>
-      <h1 class="dossier-title" id="ev-title">
-        Realitas Kesadaran Sejarah Lokal Kebumen di Kalangan Generasi Z
-      </h1>
-      <p class="dossier-subtitle" id="ev-subtitle">Studi Kasus Siswa SMA Negeri 1 Kebumen</p>
-
-      <hr class="double-rule" />
-
-      <dl class="ledger-meta">
-        <div class="ledger-row">
-          <dt>Penyaji</dt>
-          <dd>
-            <strong id="ev-presenter">C. Taufik Kurrohman</strong>
-            <span class="meta-detail" id="ev-nim">NIM 23040330079</span>
-          </dd>
+  <!-- Main Broadsheet Content Landmark -->
+  <main class="broadsheet-grid" id="main-content">
+    <!-- Left Column: Academic Dossier & Real Research Scope -->
+    <section class="dossier-column" aria-labelledby="ev-title">
+      <article class="monograph-plate">
+        <div class="plate-folio">
+          <span id="ev-register">REGISTER HADIR · FISIP UNY · 2026</span>
+          <span class="plate-tag">Seminar Proposal Skripsi</span>
         </div>
-        <div class="ledger-row">
-          <dt>Program Studi</dt>
-          <dd>
-            <strong id="ev-prodi">Program Studi Pendidikan Sejarah</strong>
-            <span class="meta-detail" id="ev-faculty">Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Negeri Yogyakarta</span>
-          </dd>
-        </div>
-        <div class="ledger-row">
-          <dt>Pelaksanaan</dt>
-          <dd>
-            <strong id="ev-location">Daring melalui Zoom Meeting (Pendidikan Sejarah UNY)</strong>
-            <span class="meta-detail" id="ev-date">Jadwal Seminar Proposal, 2026</span>
-          </dd>
-        </div>
-      </dl>
 
-      <p class="dossier-note">
-        Setiap isian dicatat langsung ke daftar hadir Google Form dan rekap Google Sheets resmi seminar proposal.
-      </p>
-    </header>
+        <h1 class="dossier-title" id="ev-title">
+          Realitas Kesadaran Sejarah Lokal Kebumen di Kalangan Generasi Z
+        </h1>
+        <p class="dossier-subtitle" id="ev-subtitle">Studi Kasus Siswa SMA Negeri 1 Kebumen</p>
 
-    <!-- Right Column: Main Interactive Attendance Register -->
-    <main class="register-column" id="main-content">
+        <hr class="double-rule" />
+
+        <dl class="ledger-grid">
+          <div class="ledger-cell">
+            <dt>Penyaji Proposal</dt>
+            <dd>
+              <strong id="ev-presenter">C. Taufik Kurrohman</strong>
+              <span class="meta-detail" id="ev-nim">NIM 23040330079</span>
+            </dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>Program Studi</dt>
+            <dd>
+              <strong id="ev-prodi">Pendidikan Sejarah</strong>
+              <span class="meta-detail" id="ev-faculty">FISIP, Universitas Negeri Yogyakarta</span>
+            </dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>Pelaksanaan Sidang</dt>
+            <dd>
+              <strong id="ev-location">Daring melalui Zoom Meeting</strong>
+              <span class="meta-detail" id="ev-date">Jadwal Seminar Proposal, 2026</span>
+            </dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>Lokasi Kasus</dt>
+            <dd>
+              <strong>SMA Negeri 1 Kebumen</strong>
+              <span class="meta-detail">Kabupaten Kebumen, Jawa Tengah</span>
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Real Scholarly Scope extracted from Taufik's proposal (R-38) -->
+      <article class="scope-plate" aria-labelledby="scope-heading">
+        <div class="scope-head">
+          <h2 id="scope-heading">Fokus Kajian Sejarah Lokal Kebumen</h2>
+          <p>Empat narasi utama dan lima aspek kesadaran sejarah yang ditelaah dalam proposal ini:</p>
+        </div>
+
+        <ol class="focus-list">
+          <li>
+            <span class="focus-num">01</span>
+            <div>
+              <strong>Ki Bodronolo / Badranala</strong>
+              <span>Narasi tokoh perintis dan ingatan awal daerah</span>
+            </div>
+          </li>
+          <li>
+            <span class="focus-num">02</span>
+            <div>
+              <strong>Ki Bumidirjo / Pangeran Bumidirjo</strong>
+              <span>Kisah asal-usul penamaan dan wilayah Kebumen</span>
+            </div>
+          </li>
+          <li>
+            <span class="focus-num">03</span>
+            <div>
+              <strong>Tumenggung Arung Binang I</strong>
+              <span>Ingatan tradisi pemerintahan lokal Kebumen</span>
+            </div>
+          </li>
+          <li>
+            <span class="focus-num">04</span>
+            <div>
+              <strong>Hari Jadi Kebumen, 21 Agustus 1629</strong>
+              <span>Pemaknaan siswa atas penetapan hari jadi daerah</span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="aspects-block">
+          <p class="aspects-label">Lima Aspek Pemandu Penelitian</p>
+          <ul class="aspects-list">
+            <li>Pengetahuan</li>
+            <li>Pemahaman</li>
+            <li>Pemaknaan</li>
+            <li>Minat</li>
+            <li>Kepedulian</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Right Column: Interactive Attendance Register Sheet -->
+    <div class="register-column">
       <aside class="status-banner warning-banner" id="demo-banner" role="status" hidden>
         <strong>Mode Pratinjau</strong>
         <p>Koneksi Google Form belum diaktifkan di <code>config.js</code>.</p>
       </aside>
 
       <section class="register-sheet" id="form-section" aria-labelledby="form-heading">
-        <div class="sheet-head">
-          <h2 id="form-heading">Daftar Hadir Peserta</h2>
-          <p>Isi data di bawah ini dan klik konfirmasi kehadiran Zoom sebelum mengirim.</p>
+        <div class="sheet-banner">
+          <div class="sheet-banner-top">
+            <div>
+              <h2 id="form-heading">Buku Daftar Hadir</h2>
+              <p>Lengkapi 5 isian wajib lalu klik konfirmasi Zoom sebelum mengirim.</p>
+            </div>
+            <div class="progress-counter" id="progress-counter" aria-live="polite">
+              0/5 terisi
+            </div>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
         </div>
 
-        <div class="status-banner error-banner" id="submit-error-banner" role="alert" hidden>
-          <div>
-            <strong>Presensi belum terkirim</strong>
-            <p id="submit-error-text">Koneksi internet terputus. Periksa jaringan Anda lalu coba kirim ulang.</p>
+        <div class="sheet-body">
+          <div class="status-banner error-banner" id="submit-error-banner" role="alert" hidden>
+            <div>
+              <strong>Presensi belum terkirim</strong>
+              <p id="submit-error-text">Koneksi internet terputus. Periksa jaringan Anda lalu coba kirim ulang.</p>
+            </div>
+            <button type="button" class="btn-retry" id="retry-submit-btn">Coba Lagi</button>
           </div>
-          <button type="button" class="btn-retry" id="retry-submit-btn">Coba Lagi</button>
+
+          <form id="attendance-form" novalidate>
+            <div class="field-block">
+              <label for="f-nama">
+                <span class="field-index">01</span> Nama Lengkap <span class="req" aria-hidden="true">*</span>
+              </label>
+              <input id="f-nama" name="nama" type="text" placeholder="Tulis nama lengkap beserta gelar jika ada" autocomplete="name" required aria-describedby="err-nama" />
+              <p class="field-err" id="err-nama" role="alert"></p>
+            </div>
+
+            <div class="field-pair">
+              <div class="field-block">
+                <label for="f-nim">
+                  <span class="field-index">02</span> NIM / NIP / Identitas <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input id="f-nim" name="nim" type="text" placeholder="Contoh: 23040330079" required aria-describedby="err-nim" />
+                <p class="field-err" id="err-nim" role="alert"></p>
+              </div>
+              <div class="field-block">
+                <label for="f-instansi">
+                  <span class="field-index">03</span> Prodi / Instansi <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input id="f-instansi" name="instansi" type="text" placeholder="Pendidikan Sejarah UNY" value="Pendidikan Sejarah UNY" required aria-describedby="err-instansi" />
+                <p class="field-err" id="err-instansi" role="alert"></p>
+              </div>
+            </div>
+
+            <fieldset class="field-block fieldset-reset" aria-describedby="err-status">
+              <legend>
+                <span class="field-index">04</span> Status Kehadiran <span class="req" aria-hidden="true">*</span>
+              </legend>
+              <div class="chip-grid">
+                <label class="choice-chip">
+                  <input type="radio" name="status" value="Mahasiswa / Audiens" required />
+                  <span class="chip-surface">
+                    <strong>Mahasiswa / Audiens</strong>
+                    <small>Peserta seminar</small>
+                  </span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="status" value="Dosen Pembimbing" />
+                  <span class="chip-surface">
+                    <strong>Dosen Pembimbing</strong>
+                    <small>Pembimbing skripsi</small>
+                  </span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="status" value="Dosen Penguji" />
+                  <span class="chip-surface">
+                    <strong>Dosen Penguji</strong>
+                    <small>Tim penguji proposal</small>
+                  </span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="status" value="Tamu / Umum" />
+                  <span class="chip-surface">
+                    <strong>Tamu / Umum</strong>
+                    <small>Undangan luar prodi</small>
+                  </span>
+                </label>
+              </div>
+              <p class="field-err" id="err-status" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="field-block fieldset-reset" aria-describedby="err-mode">
+              <legend>
+                <span class="field-index">05</span> Konfirmasi Kehadiran Zoom <span class="req" aria-hidden="true">*</span>
+              </legend>
+              <label class="zoom-confirm" for="f-mode-zoom">
+                <input type="checkbox" id="f-mode-zoom" name="mode" value="Hadir di Zoom" required />
+                <span class="zoom-check-box" aria-hidden="true"></span>
+                <span class="zoom-copy">
+                  <span class="zoom-title-row">
+                    <strong>Hadir di Zoom</strong>
+                    <span class="zoom-status-tag" id="zoom-status-tag">Wajib diklik</span>
+                  </span>
+                  <small id="zoom-state-hint">Klik kotak ini untuk mengonfirmasi kehadiran Anda pada ruang Zoom seminar proposal.</small>
+                </span>
+              </label>
+              <p class="field-err" id="err-mode" role="alert"></p>
+            </fieldset>
+
+            <div class="field-block">
+              <label for="f-catatan">
+                <span class="field-index">06</span> Pertanyaan, Masukan, atau Ucapan <span class="opt">(Opsional)</span>
+              </label>
+              <textarea id="f-catatan" name="catatan" rows="3" placeholder="Tulis pertanyaan, saran metodologi, atau ucapan kelancaran untuk penyaji..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+              <span class="btn-label">Catat Kehadiran Sekarang</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="form-footnote">
+              Tersambung langsung ke rekap Google Form dan Google Sheets seminar proposal.
+            </p>
+          </form>
         </div>
-
-        <form id="attendance-form" novalidate>
-          <div class="field-block">
-            <label for="f-nama">
-              <span class="field-index">01</span> Nama Lengkap <span class="req" aria-hidden="true">*</span>
-            </label>
-            <input id="f-nama" name="nama" type="text" placeholder="Tulis nama lengkap beserta gelar jika ada" autocomplete="name" required aria-describedby="err-nama" />
-            <p class="field-err" id="err-nama" role="alert"></p>
-          </div>
-
-          <div class="field-pair">
-            <div class="field-block">
-              <label for="f-nim">
-                <span class="field-index">02</span> NIM / NIP / Identitas <span class="req" aria-hidden="true">*</span>
-              </label>
-              <input id="f-nim" name="nim" type="text" placeholder="Contoh: 23040330079" required aria-describedby="err-nim" />
-              <p class="field-err" id="err-nim" role="alert"></p>
-            </div>
-            <div class="field-block">
-              <label for="f-instansi">
-                <span class="field-index">03</span> Prodi / Instansi <span class="req" aria-hidden="true">*</span>
-              </label>
-              <input id="f-instansi" name="instansi" type="text" placeholder="Pendidikan Sejarah UNY" value="Pendidikan Sejarah UNY" required aria-describedby="err-instansi" />
-              <p class="field-err" id="err-instansi" role="alert"></p>
-            </div>
-          </div>
-
-          <fieldset class="field-block fieldset-reset" aria-describedby="err-status">
-            <legend>
-              <span class="field-index">04</span> Status Kehadiran <span class="req" aria-hidden="true">*</span>
-            </legend>
-            <div class="chip-grid">
-              <label class="choice-chip">
-                <input type="radio" name="status" value="Mahasiswa / Audiens" required />
-                <span>Mahasiswa / Audiens</span>
-              </label>
-              <label class="choice-chip">
-                <input type="radio" name="status" value="Dosen Pembimbing" />
-                <span>Dosen Pembimbing</span>
-              </label>
-              <label class="choice-chip">
-                <input type="radio" name="status" value="Dosen Penguji" />
-                <span>Dosen Penguji</span>
-              </label>
-              <label class="choice-chip">
-                <input type="radio" name="status" value="Tamu / Umum" />
-                <span>Tamu / Umum</span>
-              </label>
-            </div>
-            <p class="field-err" id="err-status" role="alert"></p>
-          </fieldset>
-
-          <fieldset class="field-block fieldset-reset" aria-describedby="err-mode">
-            <legend>
-              <span class="field-index">05</span> Konfirmasi Kehadiran Zoom <span class="req" aria-hidden="true">*</span>
-            </legend>
-            <label class="zoom-confirm" for="f-mode-zoom">
-              <input type="checkbox" id="f-mode-zoom" name="mode" value="Hadir di Zoom" required />
-              <span class="zoom-check-box" aria-hidden="true"></span>
-              <span class="zoom-copy">
-                <strong>Hadir di Zoom</strong>
-                <small id="zoom-state-hint">Klik untuk mengonfirmasi kehadiran Anda pada ruang Zoom seminar proposal.</small>
-              </span>
-            </label>
-            <p class="field-err" id="err-mode" role="alert"></p>
-          </fieldset>
-
-          <div class="field-block">
-            <label for="f-catatan">
-              <span class="field-index">06</span> Pertanyaan, Masukan, atau Ucapan <span class="opt">(Opsional)</span>
-            </label>
-            <textarea id="f-catatan" name="catatan" rows="3" placeholder="Tulis pertanyaan, saran metodologi, atau ucapan kelancaran untuk penyaji..."></textarea>
-          </div>
-
-          <button type="submit" class="submit-btn" id="submit-btn">
-            <span class="btn-label">Catat Kehadiran Sekarang</span>
-            <span class="btn-spinner" aria-hidden="true"></span>
-          </button>
-        </form>
       </section>
 
       <!-- Success Receipt Sheet -->
       <section class="register-sheet receipt-sheet" id="receipt-section" aria-labelledby="receipt-heading" hidden>
-        <p class="receipt-kicker">PRESENSI TERCATAT</p>
-        <h2 id="receipt-heading">Kehadiran Anda Telah Direkam</h2>
-        <p class="receipt-desc">Terima kasih telah menghadiri Seminar Proposal <strong>C. Taufik Kurrohman</strong> melalui Zoom Meeting.</p>
+        <div class="sheet-banner">
+          <div class="sheet-banner-top">
+            <div>
+              <p class="receipt-kicker">PRESENSI TERCATAT</p>
+              <h2 id="receipt-heading">Kehadiran Anda Telah Direkam</h2>
+            </div>
+            <img
+              src="assets/logo-uny.png"
+              alt="Lambang Universitas Negeri Yogyakarta"
+              width="44"
+              height="45"
+              class="receipt-emblem"
+            />
+          </div>
+        </div>
 
-        <dl class="pass-ticket" id="pass-ticket">
-          <div class="pass-top">
-            <span>BUKTI HADIR DIGITAL</span>
-            <strong id="pass-code">#SEMPRO-0000</strong>
-          </div>
-          <div class="pass-row">
-            <dt>Nama</dt>
-            <dd id="pass-nama">-</dd>
-          </div>
-          <div class="pass-row">
-            <dt>NIM / NIP</dt>
-            <dd id="pass-nim">-</dd>
-          </div>
-          <div class="pass-row">
-            <dt>Status</dt>
-            <dd id="pass-status">-</dd>
-          </div>
-          <div class="pass-row">
-            <dt>Mode</dt>
-            <dd id="pass-mode">Hadir di Zoom</dd>
-          </div>
-          <div class="pass-row">
-            <dt>Prodi / Instansi</dt>
-            <dd id="pass-instansi">-</dd>
-          </div>
-          <div class="pass-row">
-            <dt>Waktu Tercatat</dt>
-            <dd id="pass-time">-</dd>
-          </div>
-        </dl>
+        <div class="sheet-body">
+          <p class="receipt-desc">Terima kasih telah menghadiri Seminar Proposal <strong>C. Taufik Kurrohman</strong> melalui Zoom Meeting.</p>
 
-        <div class="receipt-actions">
-          <button type="button" class="btn-accent" id="download-pass-btn">Simpan Bukti (PNG)</button>
-          <button type="button" class="btn-outline" id="fill-another-btn">Isi untuk Peserta Lain</button>
+          <dl class="pass-ticket" id="pass-ticket">
+            <div class="pass-top">
+              <span>BUKTI HADIR DIGITAL · FISIP UNY</span>
+              <strong id="pass-code">#SEMPRO-0000</strong>
+            </div>
+            <div class="pass-row">
+              <dt>Nama</dt>
+              <dd id="pass-nama">-</dd>
+            </div>
+            <div class="pass-row">
+              <dt>NIM / NIP</dt>
+              <dd id="pass-nim">-</dd>
+            </div>
+            <div class="pass-row">
+              <dt>Status</dt>
+              <dd id="pass-status">-</dd>
+            </div>
+            <div class="pass-row">
+              <dt>Mode</dt>
+              <dd id="pass-mode">Hadir di Zoom</dd>
+            </div>
+            <div class="pass-row">
+              <dt>Prodi / Instansi</dt>
+              <dd id="pass-instansi">-</dd>
+            </div>
+            <div class="pass-row">
+              <dt>Waktu Tercatat</dt>
+              <dd id="pass-time">-</dd>
+            </div>
+          </dl>
+
+          <div class="receipt-actions">
+            <button type="button" class="btn-accent" id="download-pass-btn">Simpan Bukti (PNG)</button>
+            <button type="button" class="btn-outline" id="fill-another-btn">Isi untuk Peserta Lain</button>
+          </div>
         </div>
       </section>
-    </main>
-  </div>
+    </div>
+  </main>
 
   <footer class="site-footer">
-    <p>Departemen Pendidikan Sejarah, FISIP Universitas Negeri Yogyakarta</p>
+    <p>Departemen Pendidikan Sejarah, Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Negeri Yogyakarta</p>
   </footer>
 
   <script src="config.js" defer></script>

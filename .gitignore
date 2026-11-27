@@ -1,7 +1,6 @@
 *.py
 *.gs
-*.png
+QR_*.png
 __pycache__/
 anti-slop/
 DESIGN.md
-
