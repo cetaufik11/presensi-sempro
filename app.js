@@ -26,6 +26,51 @@
     openedEl.textContent = `Dibuka ${t} WIB`;
   }
 
+  // Tactile Ink-Press Ripple on click / touch (respects prefers-reduced-motion)
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function spawnRipple(host, clientX, clientY) {
+    if (!host || prefersReducedMotion()) return;
+    const rect = host.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 0.72;
+    const x = (clientX ? clientX - rect.left : rect.width / 2) - size / 2;
+    const y = (clientY ? clientY - rect.top : rect.height / 2) - size / 2;
+
+    const span = document.createElement("span");
+    span.className = "tap-ripple";
+    span.style.width = `${size}px`;
+    span.style.height = `${size}px`;
+    span.style.left = `${x}px`;
+    span.style.top = `${y}px`;
+    host.appendChild(span);
+    span.addEventListener("animationend", () => span.remove(), { once: true });
+    setTimeout(() => span.remove(), 520);
+  }
+
+  document.querySelectorAll(".ripple-host").forEach((el) => {
+    el.addEventListener("pointerdown", (e) => {
+      if (el.matches(":disabled")) return;
+      spawnRipple(el, e.clientX, e.clientY);
+    });
+  });
+
+  // Scope accordion: open by default on desktop (>= 900px), compact on mobile (< 900px)
+  const scopeDetails = document.getElementById("scope-details");
+  const scopeChevron = scopeDetails?.querySelector(".scope-chevron");
+  function syncScopeChevron() {
+    if (scopeChevron && scopeDetails) {
+      scopeChevron.textContent = scopeDetails.open ? "Tutup" : "Buka";
+    }
+  }
+  if (scopeDetails) {
+    if (window.innerWidth >= 900) {
+      scopeDetails.open = true;
+    }
+    syncScopeChevron();
+    scopeDetails.addEventListener("toggle", syncScopeChevron);
+  }
+
   // Light / Dark Theme Toggle (R-21, R-34)
   const rootEl = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
@@ -69,17 +114,26 @@
   const submitBtn = document.getElementById("submit-btn");
   const formSection = document.getElementById("form-section");
   const receiptSection = document.getElementById("receipt-section");
+  const submitOverlay = document.getElementById("submit-overlay");
   const errorBanner = document.getElementById("submit-error-banner");
   const errorText = document.getElementById("submit-error-text");
   const retryBtn = document.getElementById("retry-submit-btn");
   const zoomCheckbox = document.getElementById("f-mode-zoom");
-  const zoomLabel = zoomCheckbox?.closest(".zoom-confirm");
+  const zoomLabel = document.getElementById("zoom-confirm-card");
   const zoomHint = document.getElementById("zoom-state-hint");
   const zoomTag = document.getElementById("zoom-status-tag");
   const progressCounter = document.getElementById("progress-counter");
   const progressFill = document.getElementById("progress-bar-fill");
   let lastReceipt = null;
   let lastPayload = null;
+  let prevDone = -1;
+
+  function triggerClassAnim(el, cls) {
+    if (!el || prefersReducedMotion()) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
 
   function updateProgress() {
     let done = 0;
@@ -89,8 +143,14 @@
     if (form?.querySelector('input[name="status"]:checked')) done++;
     if (zoomCheckbox?.checked) done++;
 
-    if (progressCounter) progressCounter.textContent = `${done}/5 terisi`;
+    if (progressCounter) {
+      progressCounter.textContent = `${done}/5 terisi`;
+      if (prevDone !== -1 && done !== prevDone) {
+        triggerClassAnim(progressCounter, "counter-bump");
+      }
+    }
     if (progressFill) progressFill.style.width = `${(done / 5) * 100}%`;
+    prevDone = done;
   }
 
   function syncZoomHint() {
@@ -103,7 +163,7 @@
       if (errMode) errMode.textContent = "";
       zoomCheckbox.removeAttribute("aria-invalid");
     } else {
-      zoomHint.textContent = "Klik kotak ini untuk mengonfirmasi kehadiran Anda pada ruang Zoom seminar proposal.";
+      zoomHint.textContent = "Ketuk kotak ini untuk mengonfirmasi kehadiran Anda di ruang Zoom.";
       if (zoomTag) zoomTag.textContent = "Wajib diklik";
     }
     updateProgress();
@@ -141,6 +201,7 @@
     if (!val) {
       if (err) err.textContent = msg;
       el?.setAttribute("aria-invalid", "true");
+      triggerClassAnim(el, "nudge-error");
       return false;
     }
     if (err) err.textContent = "";
@@ -159,6 +220,7 @@
     if (!statusChecked) {
       okStatus = false;
       if (errStatus) errStatus.textContent = "Mohon pilih status kehadiran Anda.";
+      triggerClassAnim(form.querySelector(".chip-grid"), "nudge-error");
     } else if (errStatus) {
       errStatus.textContent = "";
     }
@@ -170,6 +232,7 @@
       if (errMode) errMode.textContent = "Mohon klik kotak 'Hadir di Zoom' untuk mengonfirmasi kehadiran.";
       zoomLabel?.classList.add("is-invalid");
       zoomCheckbox?.setAttribute("aria-invalid", "true");
+      triggerClassAnim(zoomLabel, "nudge-error");
     } else {
       if (errMode) errMode.textContent = "";
       zoomLabel?.classList.remove("is-invalid");
@@ -216,12 +279,14 @@
     submitBtn.disabled = true;
     submitBtn.classList.add("loading");
     submitBtn.querySelector(".btn-label").textContent = "Mencatat Presensi...";
+    if (submitOverlay) submitOverlay.hidden = false;
 
+    const minDelay = new Promise((r) => setTimeout(r, prefersReducedMotion() ? 10 : 380));
     try {
       if (isBackendReady) {
-        await submitToGoogleForm(data);
+        await Promise.all([submitToGoogleForm(data), minDelay]);
       } else {
-        await new Promise((r) => setTimeout(r, 400));
+        await minDelay;
       }
 
       const now = new Date();
@@ -246,7 +311,8 @@
 
       formSection.hidden = true;
       receiptSection.hidden = false;
-      window.scrollTo({ top: 0, behavior: "auto" });
+      triggerClassAnim(receiptSection, "reveal-blur");
+      receiptSection.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     } catch (err) {
       if (errorText) {
         errorText.textContent =
@@ -254,8 +320,12 @@
             ? err.message
             : "Gagal mengirim presensi ke Google Form. Periksa koneksi Anda lalu coba lagi.";
       }
-      if (errorBanner) errorBanner.hidden = false;
+      if (errorBanner) {
+        errorBanner.hidden = false;
+        triggerClassAnim(errorBanner, "reveal-blur");
+      }
     } finally {
+      if (submitOverlay) submitOverlay.hidden = true;
       submitBtn.disabled = false;
       submitBtn.classList.remove("loading");
       submitBtn.querySelector(".btn-label").textContent = "Catat Kehadiran Sekarang";
@@ -294,6 +364,7 @@
     if (errorBanner) errorBanner.hidden = true;
     receiptSection.hidden = true;
     formSection.hidden = false;
+    triggerClassAnim(formSection, "reveal-blur");
     document.getElementById("f-nama")?.focus();
   });
 
@@ -317,7 +388,6 @@
     ctx.lineWidth = 2;
     ctx.strokeRect(28, 196, c.width - 56, c.height - 224);
 
-    // Draw official UNY emblem if already loaded on page (same origin -> zero canvas taint)
     const emblemImg = document.querySelector(".uny-emblem");
     let textX = 48;
     if (emblemImg && emblemImg.complete && emblemImg.naturalWidth > 0) {

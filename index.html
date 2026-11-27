@@ -10,149 +10,114 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Official UNY Institutional Masthead Landmark -->
+  <!-- Official UNY Sticky Institutional Masthead (Blur Element 1 of 2, R-10) -->
   <header class="institutional-masthead">
     <div class="masthead-inner">
       <div class="institution-lockup">
         <img
           src="assets/logo-uny.png"
           alt="Lambang Universitas Negeri Yogyakarta"
-          width="56"
-          height="57"
+          width="48"
+          height="49"
           fetchpriority="high"
           class="uny-emblem"
         />
         <div class="institution-text">
           <p class="inst-univ">Universitas Negeri Yogyakarta</p>
-          <p class="inst-dept">Fakultas Ilmu Sosial dan Ilmu Politik · Departemen Pendidikan Sejarah</p>
+          <p class="inst-dept">FISIP · Pendidikan Sejarah</p>
         </div>
       </div>
 
       <div class="masthead-controls">
         <span class="opened-at" id="opened-at">Dibuka --:-- WIB</span>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+        <button type="button" class="theme-toggle ripple-host" id="theme-toggle" aria-pressed="false">
           Mode Gelap
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Broadsheet Content Landmark -->
+  <!-- Mobile-First Broadsheet Grid (On Mobile: Summary -> Form -> Collapsible Research Scope) -->
   <main class="broadsheet-grid" id="main-content">
-    <!-- Left Column: Academic Dossier & Real Research Scope -->
-    <section class="dossier-column" aria-labelledby="ev-title">
-      <article class="monograph-plate">
-        <div class="plate-folio">
-          <span id="ev-register">REGISTER HADIR · FISIP UNY · 2026</span>
-          <span class="plate-tag">Seminar Proposal Skripsi</span>
+    <!-- Area 1: Compact Academic Summary Plate -->
+    <section class="monograph-plate area-summary" aria-labelledby="ev-title">
+      <div class="plate-folio">
+        <span id="ev-register">REGISTER HADIR · FISIP UNY · 2026</span>
+        <span class="plate-tag">Seminar Proposal</span>
+      </div>
+
+      <h1 class="dossier-title" id="ev-title">
+        Realitas Kesadaran Sejarah Lokal Kebumen di Kalangan Generasi Z
+      </h1>
+      <p class="dossier-subtitle" id="ev-subtitle">Studi Kasus Siswa SMA Negeri 1 Kebumen</p>
+
+      <hr class="double-rule" />
+
+      <dl class="ledger-grid">
+        <div class="ledger-cell">
+          <dt>Penyaji</dt>
+          <dd>
+            <strong id="ev-presenter">C. Taufik Kurrohman</strong>
+            <span class="meta-detail" id="ev-nim">NIM 23040330079</span>
+          </dd>
         </div>
-
-        <h1 class="dossier-title" id="ev-title">
-          Realitas Kesadaran Sejarah Lokal Kebumen di Kalangan Generasi Z
-        </h1>
-        <p class="dossier-subtitle" id="ev-subtitle">Studi Kasus Siswa SMA Negeri 1 Kebumen</p>
-
-        <hr class="double-rule" />
-
-        <dl class="ledger-grid">
-          <div class="ledger-cell">
-            <dt>Penyaji Proposal</dt>
-            <dd>
-              <strong id="ev-presenter">C. Taufik Kurrohman</strong>
-              <span class="meta-detail" id="ev-nim">NIM 23040330079</span>
-            </dd>
-          </div>
-          <div class="ledger-cell">
-            <dt>Program Studi</dt>
-            <dd>
-              <strong id="ev-prodi">Pendidikan Sejarah</strong>
-              <span class="meta-detail" id="ev-faculty">FISIP, Universitas Negeri Yogyakarta</span>
-            </dd>
-          </div>
-          <div class="ledger-cell">
-            <dt>Pelaksanaan Sidang</dt>
-            <dd>
-              <strong id="ev-location">Daring melalui Zoom Meeting</strong>
-              <span class="meta-detail" id="ev-date">Jadwal Seminar Proposal, 2026</span>
-            </dd>
-          </div>
-          <div class="ledger-cell">
-            <dt>Lokasi Kasus</dt>
-            <dd>
-              <strong>SMA Negeri 1 Kebumen</strong>
-              <span class="meta-detail">Kabupaten Kebumen, Jawa Tengah</span>
-            </dd>
-          </div>
-        </dl>
-      </article>
-
-      <!-- Real Scholarly Scope extracted from Taufik's proposal (R-38) -->
-      <article class="scope-plate" aria-labelledby="scope-heading">
-        <div class="scope-head">
-          <h2 id="scope-heading">Fokus Kajian Sejarah Lokal Kebumen</h2>
-          <p>Empat narasi utama dan lima aspek kesadaran sejarah yang ditelaah dalam proposal ini:</p>
+        <div class="ledger-cell">
+          <dt>Pelaksanaan</dt>
+          <dd>
+            <strong id="ev-location">Daring via Zoom Meeting</strong>
+            <span class="meta-detail" id="ev-date">Pendidikan Sejarah UNY · 2026</span>
+          </dd>
         </div>
-
-        <ol class="focus-list">
-          <li>
-            <span class="focus-num">01</span>
-            <div>
-              <strong>Ki Bodronolo / Badranala</strong>
-              <span>Narasi tokoh perintis dan ingatan awal daerah</span>
-            </div>
-          </li>
-          <li>
-            <span class="focus-num">02</span>
-            <div>
-              <strong>Ki Bumidirjo / Pangeran Bumidirjo</strong>
-              <span>Kisah asal-usul penamaan dan wilayah Kebumen</span>
-            </div>
-          </li>
-          <li>
-            <span class="focus-num">03</span>
-            <div>
-              <strong>Tumenggung Arung Binang I</strong>
-              <span>Ingatan tradisi pemerintahan lokal Kebumen</span>
-            </div>
-          </li>
-          <li>
-            <span class="focus-num">04</span>
-            <div>
-              <strong>Hari Jadi Kebumen, 21 Agustus 1629</strong>
-              <span>Pemaknaan siswa atas penetapan hari jadi daerah</span>
-            </div>
-          </li>
-        </ol>
-
-        <div class="aspects-block">
-          <p class="aspects-label">Lima Aspek Pemandu Penelitian</p>
-          <ul class="aspects-list">
-            <li>Pengetahuan</li>
-            <li>Pemahaman</li>
-            <li>Pemaknaan</li>
-            <li>Minat</li>
-            <li>Kepedulian</li>
-          </ul>
+        <div class="ledger-cell desktop-extra">
+          <dt>Program Studi</dt>
+          <dd>
+            <strong id="ev-prodi">Pendidikan Sejarah</strong>
+            <span class="meta-detail" id="ev-faculty">FISIP, Universitas Negeri Yogyakarta</span>
+          </dd>
         </div>
-      </article>
+        <div class="ledger-cell desktop-extra">
+          <dt>Lokasi Kasus</dt>
+          <dd>
+            <strong>SMA Negeri 1 Kebumen</strong>
+            <span class="meta-detail">Kabupaten Kebumen, Jawa Tengah</span>
+          </dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- Right Column: Interactive Attendance Register Sheet -->
-    <div class="register-column">
+    <!-- Area 2: Main Interactive Attendance Sheet (Appears IMMEDIATELY below summary on mobile!) -->
+    <div class="register-column area-form">
       <aside class="status-banner warning-banner" id="demo-banner" role="status" hidden>
         <strong>Mode Pratinjau</strong>
         <p>Koneksi Google Form belum diaktifkan di <code>config.js</code>.</p>
       </aside>
 
       <section class="register-sheet" id="form-section" aria-labelledby="form-heading">
+        <!-- Blur Submit Overlay (Blur Element 2 of 2, R-10) -->
+        <div class="submit-overlay" id="submit-overlay" role="status" aria-live="polite" hidden>
+          <div class="overlay-card">
+            <img
+              src="assets/logo-uny.png"
+              alt=""
+              aria-hidden="true"
+              width="44"
+              height="45"
+              class="overlay-emblem"
+            />
+            <span class="overlay-spinner" aria-hidden="true"></span>
+            <p class="overlay-title">Mencatat Presensi</p>
+            <p class="overlay-sub">Mengirim data ke Google Form...</p>
+          </div>
+        </div>
+
         <div class="sheet-banner">
           <div class="sheet-banner-top">
             <div>
               <h2 id="form-heading">Buku Daftar Hadir</h2>
-              <p>Lengkapi 5 isian wajib lalu klik konfirmasi Zoom sebelum mengirim.</p>
+              <p>Isi data lalu klik konfirmasi Zoom di bagian 05.</p>
             </div>
             <div class="progress-counter" id="progress-counter" aria-live="polite">
-              0/5 terisi
+              1/5 terisi
             </div>
           </div>
           <div class="progress-bar-track" aria-hidden="true">
@@ -166,7 +131,7 @@
               <strong>Presensi belum terkirim</strong>
               <p id="submit-error-text">Koneksi internet terputus. Periksa jaringan Anda lalu coba kirim ulang.</p>
             </div>
-            <button type="button" class="btn-retry" id="retry-submit-btn">Coba Lagi</button>
+            <button type="button" class="btn-retry ripple-host" id="retry-submit-btn">Coba Lagi</button>
           </div>
 
           <form id="attendance-form" novalidate>
@@ -174,16 +139,16 @@
               <label for="f-nama">
                 <span class="field-index">01</span> Nama Lengkap <span class="req" aria-hidden="true">*</span>
               </label>
-              <input id="f-nama" name="nama" type="text" placeholder="Tulis nama lengkap beserta gelar jika ada" autocomplete="name" required aria-describedby="err-nama" />
+              <input id="f-nama" name="nama" type="text" placeholder="Nama lengkap (beserta gelar jika ada)" autocomplete="name" required aria-describedby="err-nama" />
               <p class="field-err" id="err-nama" role="alert"></p>
             </div>
 
             <div class="field-pair">
               <div class="field-block">
                 <label for="f-nim">
-                  <span class="field-index">02</span> NIM / NIP / Identitas <span class="req" aria-hidden="true">*</span>
+                  <span class="field-index">02</span> NIM / NIP <span class="req" aria-hidden="true">*</span>
                 </label>
-                <input id="f-nim" name="nim" type="text" placeholder="Contoh: 23040330079" required aria-describedby="err-nim" />
+                <input id="f-nim" name="nim" type="text" inputmode="text" placeholder="Contoh: 23040330079" required aria-describedby="err-nim" />
                 <p class="field-err" id="err-nim" role="alert"></p>
               </div>
               <div class="field-block">
@@ -200,32 +165,32 @@
                 <span class="field-index">04</span> Status Kehadiran <span class="req" aria-hidden="true">*</span>
               </legend>
               <div class="chip-grid">
-                <label class="choice-chip">
+                <label class="choice-chip ripple-host">
                   <input type="radio" name="status" value="Mahasiswa / Audiens" required />
                   <span class="chip-surface">
                     <strong>Mahasiswa / Audiens</strong>
                     <small>Peserta seminar</small>
                   </span>
                 </label>
-                <label class="choice-chip">
+                <label class="choice-chip ripple-host">
                   <input type="radio" name="status" value="Dosen Pembimbing" />
                   <span class="chip-surface">
                     <strong>Dosen Pembimbing</strong>
                     <small>Pembimbing skripsi</small>
                   </span>
                 </label>
-                <label class="choice-chip">
+                <label class="choice-chip ripple-host">
                   <input type="radio" name="status" value="Dosen Penguji" />
                   <span class="chip-surface">
                     <strong>Dosen Penguji</strong>
-                    <small>Tim penguji proposal</small>
+                    <small>Tim penguji</small>
                   </span>
                 </label>
-                <label class="choice-chip">
+                <label class="choice-chip ripple-host">
                   <input type="radio" name="status" value="Tamu / Umum" />
                   <span class="chip-surface">
                     <strong>Tamu / Umum</strong>
-                    <small>Undangan luar prodi</small>
+                    <small>Undangan umum</small>
                   </span>
                 </label>
               </div>
@@ -236,7 +201,7 @@
               <legend>
                 <span class="field-index">05</span> Konfirmasi Kehadiran Zoom <span class="req" aria-hidden="true">*</span>
               </legend>
-              <label class="zoom-confirm" for="f-mode-zoom">
+              <label class="zoom-confirm ripple-host" for="f-mode-zoom" id="zoom-confirm-card">
                 <input type="checkbox" id="f-mode-zoom" name="mode" value="Hadir di Zoom" required />
                 <span class="zoom-check-box" aria-hidden="true"></span>
                 <span class="zoom-copy">
@@ -244,7 +209,7 @@
                     <strong>Hadir di Zoom</strong>
                     <span class="zoom-status-tag" id="zoom-status-tag">Wajib diklik</span>
                   </span>
-                  <small id="zoom-state-hint">Klik kotak ini untuk mengonfirmasi kehadiran Anda pada ruang Zoom seminar proposal.</small>
+                  <small id="zoom-state-hint">Ketuk kotak ini untuk mengonfirmasi kehadiran Anda di ruang Zoom.</small>
                 </span>
               </label>
               <p class="field-err" id="err-mode" role="alert"></p>
@@ -252,18 +217,18 @@
 
             <div class="field-block">
               <label for="f-catatan">
-                <span class="field-index">06</span> Pertanyaan, Masukan, atau Ucapan <span class="opt">(Opsional)</span>
+                <span class="field-index">06</span> Pertanyaan atau Ucapan <span class="opt">(Opsional)</span>
               </label>
-              <textarea id="f-catatan" name="catatan" rows="3" placeholder="Tulis pertanyaan, saran metodologi, atau ucapan kelancaran untuk penyaji..."></textarea>
+              <textarea id="f-catatan" name="catatan" rows="3" placeholder="Tulis pertanyaan singkat, saran metodologi, atau doa kelancaran..."></textarea>
             </div>
 
-            <button type="submit" class="submit-btn" id="submit-btn">
+            <button type="submit" class="submit-btn ripple-host" id="submit-btn">
               <span class="btn-label">Catat Kehadiran Sekarang</span>
               <span class="btn-spinner" aria-hidden="true"></span>
             </button>
 
             <p class="form-footnote">
-              Tersambung langsung ke rekap Google Form dan Google Sheets seminar proposal.
+              Data tersimpan otomatis ke Google Form dan Google Sheets panitia.
             </p>
           </form>
         </div>
@@ -322,12 +287,69 @@
           </dl>
 
           <div class="receipt-actions">
-            <button type="button" class="btn-accent" id="download-pass-btn">Simpan Bukti (PNG)</button>
-            <button type="button" class="btn-outline" id="fill-another-btn">Isi untuk Peserta Lain</button>
+            <button type="button" class="btn-accent ripple-host" id="download-pass-btn">Simpan Bukti (PNG)</button>
+            <button type="button" class="btn-outline ripple-host" id="fill-another-btn">Isi untuk Peserta Lain</button>
           </div>
         </div>
       </section>
     </div>
+
+    <!-- Area 3: Real Scholarly Scope (Collapsible accordion on Mobile below form; open on Desktop!) -->
+    <section class="scope-plate area-scope" aria-labelledby="scope-heading">
+      <details class="scope-details" id="scope-details">
+        <summary class="scope-summary ripple-host">
+          <div>
+            <h2 id="scope-heading">Fokus Kajian Sejarah Lokal Kebumen</h2>
+            <p class="scope-sub">4 narasi tokoh/hari jadi dan 5 aspek kesadaran sejarah dalam proposal ini</p>
+          </div>
+          <span class="scope-chevron" aria-hidden="true">Buka</span>
+        </summary>
+
+        <div class="scope-content">
+          <ol class="focus-list">
+            <li>
+              <span class="focus-num">01</span>
+              <div>
+                <strong>Ki Bodronolo / Badranala</strong>
+                <span>Narasi tokoh perintis dan ingatan awal daerah</span>
+              </div>
+            </li>
+            <li>
+              <span class="focus-num">02</span>
+              <div>
+                <strong>Ki Bumidirjo / Pangeran Bumidirjo</strong>
+                <span>Kisah asal-usul penamaan dan wilayah Kebumen</span>
+              </div>
+            </li>
+            <li>
+              <span class="focus-num">03</span>
+              <div>
+                <strong>Tumenggung Arung Binang I</strong>
+                <span>Ingatan tradisi pemerintahan lokal Kebumen</span>
+              </div>
+            </li>
+            <li>
+              <span class="focus-num">04</span>
+              <div>
+                <strong>Hari Jadi Kebumen, 21 Agustus 1629</strong>
+                <span>Pemaknaan siswa atas penetapan hari jadi daerah</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="aspects-block">
+            <p class="aspects-label">Lima Aspek Pemandu Penelitian</p>
+            <ul class="aspects-list">
+              <li>Pengetahuan</li>
+              <li>Pemahaman</li>
+              <li>Pemaknaan</li>
+              <li>Minat</li>
+              <li>Kepedulian</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
   </main>
 
   <footer class="site-footer">
